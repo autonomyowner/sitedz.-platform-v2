@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --deep-blue: #0054A6;
+  --bright-blue: #00AEEF;
+  --orange: #F7941D;
+  --dark-orange: #D35400;
+  --brown: #B8864C;
+  --green: #22B14C;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Mobile quick-add button: hide on devices with hover (desktop) */
+@media (hover: hover) and (pointer: fine) {
+  .touch-add-btn {
+    display: none !important;
+  }
+}
+
+/* Skeleton shimmer animation */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton-shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.08) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+body {
+  font-family: var(--font-cairo), var(--font-plus-jakarta), system-ui, sans-serif;
+  color: #0F172A;
+  background-color: #FFFFFF;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-outfit), var(--font-cairo), system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* RTL Support */
+[dir="rtl"] body {
+  font-family: var(--font-cairo), var(--font-plus-jakarta), system-ui, sans-serif;
+}
+
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4, [dir="rtl"] h5, [dir="rtl"] h6 {
+  font-family: var(--font-cairo), var(--font-outfit), system-ui, sans-serif;
+}
+
+/* LTR Support */
+[dir="ltr"] body {
+  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+}
+
+[dir="ltr"] h1, [dir="ltr"] h2, [dir="ltr"] h3, [dir="ltr"] h4, [dir="ltr"] h5, [dir="ltr"] h6 {
+  font-family: var(--font-outfit), system-ui, sans-serif;
+}
+
+/* Animation utilities */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Stagger animations */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+
+/* Focus styles */
+input:focus, button:focus, a:focus {
+  outline: 2px solid var(--bright-blue);
+  outline-offset: 2px;
+}
+
+/* Scroll reveal animations for landing pages */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: all 0.6s ease-out;
+}
+.scroll-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Selection */
+::selection {
+  background-color: rgba(0, 174, 239, 0.2);
+  color: var(--deep-blue);
+}
+
+/* Electric orange grid pulse — hero background grid */
+@keyframes grid-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.animate-grid-pulse {
+  animation: grid-pulse 3.2s ease-in-out infinite;
+}
+
+/* Cinematic 3D half-circle hero — phone mockup arc */
+.hero-arc-stage {
+  perspective: 1500px;
+  perspective-origin: 50% 45%;
+}
+.hero-arc {
+  transform-style: preserve-3d;
+  animation: arc-orbit 11s ease-in-out infinite;
+}
+@keyframes arc-orbit {
+  0%, 100% { transform: rotateY(-8deg) rotateX(3deg); }
+  50%      { transform: rotateY(8deg)  rotateX(-2deg); }
+}
+/* Per-phone vertical drift (composes inside the 3D arc) */
+@keyframes phone-drift-a {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-16px); }
+}
+@keyframes phone-drift-b {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-24px); }
+}
+@keyframes phone-drift-c {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+.phone-drift-a { animation: phone-drift-a 6s ease-in-out infinite; }
+.phone-drift-b { animation: phone-drift-b 7.5s ease-in-out infinite; }
+.phone-drift-c { animation: phone-drift-c 6.5s ease-in-out infinite; }
+/* Cinematic entrance for the whole arc */
+@keyframes arc-reveal {
+  from { opacity: 0; transform: translateY(40px) scale(0.92); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-arc-reveal { animation: arc-reveal 1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-arc { animation: none; }
+  .phone-drift-a, .phone-drift-b, .phone-drift-c { animation: none; }
+}
+
+/* === Landing-page template animations === */
+@keyframes lp-floaty {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+@keyframes lp-glowpulse {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 0.85; }
+}
+.lp-floaty { animation: lp-floaty 5s ease-in-out infinite; }
+.lp-glowpulse { animation: lp-glowpulse 4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-floaty, .lp-glowpulse { animation: none; }
+}

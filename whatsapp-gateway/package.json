@@ -1,0 +1,25 @@
+{
+  "name": "sitedz-whatsapp-gateway",
+  "version": "1.0.0",
+  "description": "WhatsApp gateway for sitedz chatbot using Baileys",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.16",
+    "convex": "^1.25.0",
+    "express": "^4.21.0",
+    "qrcode": "^1.5.4",
+    "pino": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "@types/qrcode": "^1.5.5",
+    "tsx": "^4.0.0",
+    "typescript": "^5.6.0"
+  }
+}

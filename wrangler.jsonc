@@ -1,0 +1,43 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sitedz",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-05-05",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "sitedz"
+    }
+  ],
+  // SAFETY: routes stay EMPTY until the sitedz.com zone exists in Cloudflare.
+  // An empty routes array means `wrangler deploy` can never take over another
+  // worker's hostnames. Fill in only after the zone is created:
+  //   { "pattern": "www.sitedz.com", "custom_domain": true },
+  //   { "pattern": "sitedz.com", "custom_domain": true },
+  //   { "pattern": "*.sitedz.com/*", "zone_name": "sitedz.com" }
+  "routes": [],
+  "vars": {
+    // Convex — from the NEW sitedz Convex project (dashboard.convex.dev).
+    // `npx convex deploy` prints the prod URL; the site URL is the same host
+    // with .site instead of .cloud.
+    "NEXT_PUBLIC_CONVEX_URL": "",
+    "NEXT_PUBLIC_CONVEX_SITE_URL": "",
+    "CONVEX_SITE_URL": "",
+    // Cloudflare R2 — NEW bucket. Do NOT reuse the ma5zani bucket.
+    "NEXT_PUBLIC_R2_PUBLIC_URL": "",
+    "R2_ACCOUNT_ID": "",
+    "R2_BUCKET_NAME": "",
+    // Cloudflare zone id for sitedz.com (custom-domain provisioning).
+    "CLOUDFLARE_ZONE_ID": "",
+    // WhatsApp gateway — optional. Leave blank until a sitedz gateway exists.
+    // NEVER paste the ma5zani gateway secret here.
+    "NEXT_PUBLIC_WHATSAPP_GATEWAY_URL": "",
+    "NEXT_PUBLIC_WHATSAPP_GATEWAY_SECRET": "",
+    "NEXT_PUBLIC_APK_URL": ""
+  }
+}

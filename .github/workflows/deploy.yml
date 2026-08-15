@@ -1,0 +1,63 @@
+name: Deploy to Cloudflare Workers
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Serialize deploys: a running deploy finishes, then only the NEWEST queued
+# run executes. Without this, two overlapping pushes can complete out of
+# order and an older build overwrites the newer one in production.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # SAFETY GATE: deploys are OFF until you set the repository variable
+    # DEPLOY_ENABLED=true (Settings > Secrets and variables > Actions > Variables).
+    # This prevents a half-configured fork from deploying anything.
+    if: ${{ vars.DEPLOY_ENABLED == 'true' }}
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+      # All values come from GitHub repo variables/secrets — nothing is hardcoded
+      # here, so no credential is ever committed to git history.
+      NEXT_PUBLIC_CONVEX_URL: ${{ vars.NEXT_PUBLIC_CONVEX_URL }}
+      NEXT_PUBLIC_CONVEX_SITE_URL: ${{ vars.NEXT_PUBLIC_CONVEX_SITE_URL }}
+      CONVEX_SITE_URL: ${{ vars.CONVEX_SITE_URL }}
+      NEXT_PUBLIC_R2_PUBLIC_URL: ${{ vars.NEXT_PUBLIC_R2_PUBLIC_URL }}
+      NEXT_PUBLIC_WHATSAPP_GATEWAY_URL: ${{ vars.NEXT_PUBLIC_WHATSAPP_GATEWAY_URL }}
+      NEXT_PUBLIC_WHATSAPP_GATEWAY_SECRET: ${{ secrets.NEXT_PUBLIC_WHATSAPP_GATEWAY_SECRET }}
+      NEXT_PUBLIC_APK_URL: ${{ vars.NEXT_PUBLIC_APK_URL }}
+      CONVEX_DEPLOYMENT: ${{ vars.CONVEX_DEPLOYMENT }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      # Fail fast rather than deploying a build pointed at the wrong backend.
+      - name: Verify required config is present
+        run: |
+          test -n "$NEXT_PUBLIC_CONVEX_URL" || { echo "::error::NEXT_PUBLIC_CONVEX_URL is empty"; exit 1; }
+          test -n "$NEXT_PUBLIC_R2_PUBLIC_URL" || { echo "::error::NEXT_PUBLIC_R2_PUBLIC_URL is empty"; exit 1; }
+          case "$NEXT_PUBLIC_CONVEX_URL$CONVEX_DEPLOYMENT" in
+            *colorless-cricket-513*|*effervescent-dachshund-947*)
+              echo "::error::Config points at a ma5zani Convex deployment. Refusing to deploy."; exit 1;;
+          esac
+      - run: npm ci
+      # Deploy the Convex backend (schema, indexes, functions) BEFORE the
+      # Workers frontend so the two never mismatch (the #1 documented crash
+      # cause). Auto-skips until the CONVEX_DEPLOY_KEY secret is added.
+      - name: Deploy Convex backend
+        if: ${{ env.CONVEX_DEPLOY_KEY != '' }}
+        run: npx convex deploy -y
+      - name: Create .dev.vars
+        run: touch .dev.vars
+      - name: Build for Cloudflare Workers
+        run: npx opennextjs-cloudflare build 2>&1
+      - name: Deploy to Cloudflare
+        run: npx wrangler deploy

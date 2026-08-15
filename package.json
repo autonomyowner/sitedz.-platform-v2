@@ -1,0 +1,44 @@
+{
+  "name": "sitedz",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "preview": "opennextjs-cloudflare build && wrangler dev",
+    "deploy": "opennextjs-cloudflare build && wrangler deploy",
+    "deploy:build": "opennextjs-cloudflare build",
+    "test": "vitest run --dir tests"
+  },
+  "dependencies": {
+    "@convex-dev/better-auth": "^0.10.10",
+    "@opennextjs/cloudflare": "^1.16.5",
+    "@types/jsbarcode": "^3.11.4",
+    "@types/papaparse": "^5.5.2",
+    "@types/qrcode": "^1.5.6",
+    "aws4fetch": "^1.0.20",
+    "better-auth": "^1.4.9",
+    "convex": "^1.31.7",
+    "html-to-image": "^1.11.13",
+    "jsbarcode": "^3.12.3",
+    "jspdf": "^4.2.1",
+    "next": "^15.1.0",
+    "papaparse": "^5.5.3",
+    "qrcode": "^1.5.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.0",
+    "postcss": "^8.4.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.7.0",
+    "vitest": "^4.1.8",
+    "wrangler": "^4.65.0"
+  }
+}

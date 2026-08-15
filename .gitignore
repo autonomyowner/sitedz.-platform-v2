@@ -1,0 +1,70 @@
+# Brainstorm visual companion
+.superpowers/
+
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build
+.next/
+out/
+build/
+dist/
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local env files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Vercel
+.vercel
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc
+nul
+*.log
+
+.vercel
+.env*.local
+
+# Cloudflare Workers
+.open-next
+.dev.vars
+
+# Production secrets - never commit
+.env.vercel-production
+
+# Large media excluded from backup repo (kept local only)
+*.mp4
+*.mov
+*.zip
+
+# Separate project, not part of the backup
+openclaw/
+
+# Cloudflare / Convex local state
+.wrangler/
+.convex-tmp/
+
+# Every env file stays local. Deploy config lives in wrangler.jsonc vars +
+# GitHub Actions variables/secrets — never in a committed file.
+.env.production
+.env.*
+!.env.example
